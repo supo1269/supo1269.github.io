@@ -1,0 +1,280 @@
+/* BOBI STUDIO — 共用程式（一般不需要修改，作品請改 data.js） */
+
+/* ---------- 工具 ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// 從各種 YouTube 連結取出影片 ID
+function ytId(url) {
+  if (!url) return null;
+  const m = String(url).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+  if (m) return m[1];
+  return /^[\w-]{11}$/.test(url) ? url : null;
+}
+const isIG = (url) => /instagram\.com/.test(url || "");
+
+// 統一影片格式：可以是字串連結，也可以是 { url, title, type }
+function norm(v, channel) {
+  const o = typeof v === "string" ? { url: v } : { ...v };
+  o.id = ytId(o.url);
+  o.ig = isIG(o.url);
+  o.channel = o.channel || channel?.id;
+  o.thumb = o.thumb || (o.id ? `https://i.ytimg.com/vi/${o.id}/hqdefault.jpg` : "");
+  return o;
+}
+const channelById = (id) => CHANNELS.find((c) => c.id === id);
+const allVideos = () => CHANNELS.flatMap((c) => (c.videos || []).map((v) => norm(v, c)));
+
+// 自動抓 YouTube 標題（有快取）
+const titleCache = JSON.parse(sessionStorage.getItem("yt-titles") || "{}");
+async function fetchTitle(id) {
+  if (titleCache[id]) return titleCache[id];
+  try {
+    const r = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
+    if (!r.ok) throw 0;
+    const t = (await r.json()).title;
+    titleCache[id] = t;
+    sessionStorage.setItem("yt-titles", JSON.stringify(titleCache));
+    return t;
+  } catch {
+    return null;
+  }
+}
+function fillTitles(root = document) {
+  root.querySelectorAll("[data-title-for]").forEach(async (el) => {
+    const t = await fetchTitle(el.dataset.titleFor);
+    el.textContent = t || "觀看影片";
+    el.classList.remove("loading");
+    const card = el.closest("[data-video]");
+    if (card && t) card.dataset.title = t;
+  });
+}
+
+/* ---------- 產生 HTML ---------- */
+function avatarHTML(c) {
+  const initial = esc(c.name.trim()[0]);
+  return `<span class="avatar">${
+    c.avatar ? `<img src="${esc(c.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${initial}'))">` : initial
+  }</span>`;
+}
+
+function cardHTML(v, { vertical = false, showChannel = true } = {}) {
+  const c = channelById(v.channel);
+  const label = [showChannel && c ? c.name : "", v.type || ""].filter(Boolean).join(" · ");
+  const title = v.title
+    ? `<span class="card-title">${esc(v.title)}</span>`
+    : v.id
+    ? `<span class="card-title loading" data-title-for="${v.id}">載入標題中…</span>`
+    : `<span class="card-title">觀看影片</span>`;
+  const attrs = v.ig
+    ? `href="${esc(v.url)}" target="_blank" rel="noopener"`
+    : `href="https://www.youtube.com/watch?v=${v.id}" data-video="${v.id}" data-title="${esc(v.title || "")}"${vertical ? " data-vertical" : ""}`;
+  return `<a class="card reveal" ${attrs}>
+    <div class="thumb">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : ""}</div>
+    <div class="card-body">${label ? `<span class="mono">${esc(label)}</span>` : ""}${title}</div>
+  </a>`;
+}
+
+const emptyHTML = (msg) => `<div class="empty reveal">${msg}</div>`;
+
+/* ---------- 影片彈窗 ---------- */
+function setupModal() {
+  const modal = document.createElement("div");
+  modal.className = "modal";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.innerHTML = `<button class="modal-close" aria-label="關閉">✕</button>
+    <div class="modal-box"><div class="modal-frame"></div>
+    <div class="modal-bar"><strong class="modal-title"></strong><a target="_blank" rel="noopener">在 YouTube 觀看 ↗</a></div></div>`;
+  document.body.appendChild(modal);
+  const box = $(".modal-box", modal);
+  const frame = $(".modal-frame", modal);
+  let lastFocus;
+
+  const close = () => {
+    modal.classList.remove("open");
+    frame.innerHTML = "";
+    document.body.style.overflow = "";
+    lastFocus?.focus();
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-video]");
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    lastFocus = a;
+    const id = a.dataset.video;
+    box.classList.toggle("vertical", a.hasAttribute("data-vertical"));
+    frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="影片播放器"></iframe>`;
+    $(".modal-title", modal).textContent = a.dataset.title || "";
+    $(".modal-bar a", modal).href = `https://www.youtube.com/watch?v=${id}`;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    $(".modal-close", modal).focus();
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal || e.target.closest(".modal-close")) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("open")) close();
+  });
+}
+
+/* ---------- 進場動畫 ---------- */
+const io = new IntersectionObserver(
+  (entries) =>
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    }),
+  { threshold: 0.1 }
+);
+function observe(root = document) {
+  root.querySelectorAll(".reveal:not(.in)").forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 6) * 60}ms`;
+    io.observe(el);
+  });
+}
+
+/* ---------- 各頁面 ---------- */
+const pages = {
+  home() {
+    // 代表作
+    const reel = norm(SITE.reel);
+    const player = $("#reelPlayer");
+    player.style.backgroundImage = `url(https://i.ytimg.com/vi/${reel.id}/maxresdefault.jpg), url(https://i.ytimg.com/vi/${reel.id}/hqdefault.jpg)`;
+    player.addEventListener("click", () => {
+      player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${reel.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="代表作影片"></iframe>`;
+    }, { once: true });
+    $("#reelTitle").textContent = reel.title || "";
+    const rc = channelById(reel.channel);
+    $("#reelChannel").textContent = rc ? rc.name : "";
+
+    // 精選
+    const pool = allVideos();
+    const featured = (SITE.featured || []).map((u) => {
+      const id = ytId(u);
+      return pool.find((v) => v.id === id) || norm(u);
+    });
+    $("#featured").innerHTML = featured.length ? featured.map((v) => cardHTML(v)).join("") : emptyHTML("精選作品整理中");
+
+    // 合作頻道
+    $("#channelStrip").innerHTML = CHANNELS.map(
+      (c) => `<a class="ch-pill" href="channel.html?c=${c.id}">${avatarHTML(c)}${esc(c.name)}</a>`
+    ).join("");
+
+    // 時間碼
+    const tc = $("#timecode");
+    const t0 = performance.now();
+    const pad = (n) => String(n).padStart(2, "0");
+    (function tick() {
+      const ms = performance.now() - t0;
+      const s = Math.floor(ms / 1000);
+      tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(Math.floor((ms % 1000) / 41.7))}`;
+      requestAnimationFrame(tick);
+    })();
+  },
+
+  works() {
+    const total = allVideos().length;
+    $("#count").textContent = `${CHANNELS.length} 個合作頻道${total ? ` · ${total} 支作品` : ""}`;
+
+    $("#channelCards").innerHTML = CHANNELS.map(
+      (c) => `<a class="ch-card reveal" href="channel.html?c=${c.id}">
+        ${avatarHTML(c)}
+        <div><h3>${esc(c.name)}</h3><p class="mono">${(c.videos || []).length ? `${c.videos.length} 支作品` : "作品整理中"}</p></div>
+        <span class="arrow">→</span>
+      </a>`
+    ).join("");
+
+    // 類型篩選（有填 type 才會出現）
+    const types = [...new Set(allVideos().map((v) => v.type).filter(Boolean))];
+    const filterBox = $("#filters");
+    const sections = $("#sections");
+
+    const renderSections = () => {
+      sections.innerHTML = CHANNELS.filter((c) => (c.videos || []).length)
+        .map((c) => {
+          const vids = c.videos.slice(0, 3).map((v) => norm(v, c));
+          return `<section class="ch-section sec">
+            <div class="sec-head reveal"><div>${avatarHTML(c)}<h2>${esc(c.name)}</h2></div>
+            <a class="more" href="channel.html?c=${c.id}">看全部 ${c.videos.length} 支 →</a></div>
+            <div class="grid">${vids.map((v) => cardHTML(v, { showChannel: false })).join("")}</div>
+          </section>`;
+        })
+        .join("");
+    };
+    const renderType = (t) => {
+      const vids = allVideos().filter((v) => v.type === t);
+      sections.innerHTML = `<section class="sec"><div class="grid">${vids.map((v) => cardHTML(v)).join("")}</div></section>`;
+    };
+
+    if (types.length) {
+      filterBox.innerHTML = ["依頻道", ...types].map((t, i) => `<button class="filter${i ? "" : " active"}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+      filterBox.addEventListener("click", (e) => {
+        const b = e.target.closest(".filter");
+        if (!b) return;
+        filterBox.querySelectorAll(".filter").forEach((x) => x.classList.toggle("active", x === b));
+        b.dataset.t === "依頻道" ? renderSections() : renderType(b.dataset.t);
+        fillTitles(sections);
+        observe(sections);
+      });
+    }
+    renderSections();
+  },
+
+  channel() {
+    const id = new URLSearchParams(location.search).get("c");
+    const c = channelById(id);
+    if (!c) {
+      $("#chHead").innerHTML = `<h1>找不到這個頻道</h1><p><a class="more" href="works.html">回到影音作品</a></p>`;
+      return;
+    }
+    document.title = `${c.name} — ${SITE.name}`;
+    $("#chHead").innerHTML = `<div class="ch-hero">${avatarHTML(c)}<div>
+        <span class="mono">合作頻道</span><h1>${esc(c.name)}</h1>
+        ${c.desc ? `<p>${esc(c.desc)}</p>` : ""}
+        <p><a class="more" href="${esc(c.url)}" target="_blank" rel="noopener">前往 YouTube 頻道 ↗</a></p>
+      </div></div>`;
+    const vids = (c.videos || []).map((v) => norm(v, c));
+    $("#chVideos").innerHTML = vids.length
+      ? `<div class="grid">${vids.map((v) => cardHTML(v, { showChannel: false })).join("")}</div>`
+      : emptyHTML(`這個頻道的作品正在整理中，可以先到 <a href="${esc(c.url)}" target="_blank" rel="noopener">YouTube 頻道</a> 觀看。`);
+  },
+
+  shorts() {
+    const vids = SHORTS.map((v) => norm(v));
+    $("#shorts").innerHTML = vids.length
+      ? `<div class="grid grid-shorts">${vids.map((v) => cardHTML(v, { vertical: true })).join("")}</div>`
+      : emptyHTML("短影音作品整理中");
+  },
+
+  about() {},
+};
+
+/* ---------- 啟動 ---------- */
+function init() {
+  // 手機選單
+  const btn = $("#menuBtn");
+  const links = $("#navLinks");
+  btn?.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+
+  // 共用文字
+  document.querySelectorAll("[data-email]").forEach((a) => {
+    a.href = `mailto:${SITE.email}`;
+    if (!a.textContent.trim()) a.textContent = SITE.email;
+  });
+  const y = $("#year");
+  if (y) y.textContent = new Date().getFullYear();
+
+  pages[document.body.dataset.page]?.();
+  setupModal();
+  fillTitles();
+  observe();
+}
+init();
