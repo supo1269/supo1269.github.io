@@ -38,6 +38,11 @@ const CHANNELS = [
     name: "世代傳媒",
     avatar: "https://yt3.googleusercontent.com/yZwton7TcO02fs8quM0VomXCLYvC47zXiRTXoN0hEuNFQJQtNg1lS-8RnexTDEAFPFOupK6cfQ=s240-c-k-c0x00ffffff-no-rj",
     desc: "旗下頻道：上報360、上報遊戲",
+    // 合作資訊：會顯示在影音作品頁與頻道頁（不需要的欄位可以刪掉）
+    info: {
+      content: ["電競", "時事", "商案"],
+      period: "2024.05 – 2026.05",
+    },
     // 一個分類底下有多個頻道時，用 links 列出（頻道頁會出現多個連結按鈕）
     links: [
       { name: "上報360", url: "https://www.youtube.com/channel/UCb6qOvESe_0MpH4W0VnvoLQ" },
@@ -67,7 +72,16 @@ const CHANNELS = [
     url: "https://www.youtube.com/@snoweienglish",
     avatar: "https://yt3.googleusercontent.com/5qd8czpq7mE4oaOhJhtLDq1GuhXj9D4kG5UduQffUqd-IzRqSjcpAc7N97eA6Bco7T4djOMnrQ=s240-c-k-c0x00ffffff-no-rj",
     desc: "",
-    videos: [],
+    info: {
+      subs: "25.1 萬",
+      content: ["課程宣傳片", "案例分享"],
+      period: "2023.10 – 2026.01",
+    },
+    videos: [
+      { url: "https://youtu.be/dAUdyEmGm0Q" },
+      { url: "https://youtu.be/_t70f9gRoBY" },
+      { url: "https://youtu.be/w70I8CID4oQ" },
+    ],
   },
   {
     id: "mefa",

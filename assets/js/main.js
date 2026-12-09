@@ -79,6 +79,17 @@ function cardHTML(v, { vertical = false, showChannel = true } = {}) {
   </a>`;
 }
 
+// 合作資訊：訂閱人數／製作內容／合作期間
+function infoHTML(c) {
+  const i = c.info || {};
+  const rows = [
+    i.subs && ["頻道訂閱", esc(i.subs)],
+    i.content?.length && ["製作內容", i.content.map((t) => `<span class="tag">${esc(t)}</span>`).join("")],
+    i.period && ["合作期間", esc(i.period)],
+  ].filter(Boolean);
+  return rows.length ? `<dl class="info">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "";
+}
+
 const emptyHTML = (msg) => `<div class="empty reveal">${msg}</div>`;
 
 /* ---------- 影片彈窗 ---------- */
@@ -187,7 +198,7 @@ const pages = {
     $("#channelCards").innerHTML = CHANNELS.map(
       (c) => `<a class="ch-card reveal" href="channel.html?c=${c.id}">
         ${avatarHTML(c)}
-        <div><h3>${esc(c.name)}</h3><p class="mono">${(c.videos || []).length ? `${c.videos.length} 支作品` : "作品整理中"}</p></div>
+        <div><h3>${esc(c.name)}</h3><p class="mono ch-meta">${[c.info?.period, (c.videos || []).length ? `${c.videos.length} 支作品` : "作品整理中"].filter(Boolean).map((t) => `<span>${t}</span>`).join("")}</p></div>
         <span class="arrow">→</span>
       </a>`
     ).join("");
@@ -202,7 +213,7 @@ const pages = {
         .map((c) => {
           const vids = c.videos.slice(0, 3).map((v) => norm(v, c));
           return `<section class="ch-section sec">
-            <div class="sec-head reveal"><div>${avatarHTML(c)}<h2>${esc(c.name)}</h2></div>
+            <div class="sec-head reveal"><div class="ch-title">${avatarHTML(c)}<div><h2>${esc(c.name)}</h2>${infoHTML(c)}</div></div>
             <a class="more" href="channel.html?c=${c.id}">看全部 ${c.videos.length} 支 →</a></div>
             <div class="grid">${vids.map((v) => cardHTML(v, { showChannel: false })).join("")}</div>
           </section>`;
@@ -239,6 +250,7 @@ const pages = {
     $("#chHead").innerHTML = `<div class="ch-hero">${avatarHTML(c)}<div>
         <span class="mono">${c.links?.length ? "合作單位" : "合作頻道"}</span><h1>${esc(c.name)}</h1>
         ${c.desc ? `<p>${esc(c.desc)}</p>` : ""}
+        ${infoHTML(c)}
         <p class="ch-links">${chLinks(c).map((l) => `<a class="more" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>
       </div></div>`;
     const vids = (c.videos || []).map((v) => norm(v, c));
