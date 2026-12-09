@@ -27,12 +27,12 @@ const SITE = {
 
   // 首頁「精選作品」：貼 YouTube 連結，建議 6～9 支
   featured: [
+    "https://youtu.be/ujQ5r3k5bbo",
     "https://youtu.be/yE_KjjnoYt8",
     "https://youtu.be/c4wGKh3pV_A",
     "https://youtu.be/ozCBmJSqsoY",
     "https://youtu.be/MEFhI-7j4SM",
     "https://youtu.be/qh6vVx5r21w",
-    "https://youtu.be/ujQ5r3k5bbo",
   ],
 };
 
