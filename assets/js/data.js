@@ -180,10 +180,57 @@ const CHANNELS = [
       content: ["育兒教育", "線上課程製作"],
       period: "2021.02 – 2023.05",
     },
+    groups: [
+      { name: "品牌／產品推廣", desc: "品牌形象片、《MEFA X 小黑啤》文化寶盒、名師聯名合作、《哈囉！時間的魔法師》嘖嘖集資" },
+      { name: "知識性節目", desc: "《迷思思密達》蒙特梭利教育迷思破解系列" },
+      { name: "特別企劃", desc: "《Hello Kiddo MEFA 到你家》家庭拜訪、MEFA 街訪" },
+      { name: "課程推廣", desc: "《MEFA試試看》、《蒙特梭利美語大解密》課程介紹與教具示範" },
+    ],
+    // 前三支會出現在影音作品頁的區塊
     videos: [
-      { url: "https://youtu.be/WGO6SQtx3Xc" },
-      { url: "https://youtu.be/38ZnYQnaxf0" },
-      { url: "https://youtu.be/SgrkSmxbV0w" },
+      { url: "https://youtu.be/WGO6SQtx3Xc", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/38ZnYQnaxf0", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/SgrkSmxbV0w", group: "課程推廣" },
+
+      // 品牌／產品推廣
+      { url: "https://youtu.be/XIohH0pwYkw", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/JL4r_GHGVcA", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/yecixM-_WZw", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/4XfU4OCSjqk", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/fU1wDLpTwf4", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/a1eDT2USJzU", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/7qjEPAYci1c", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/ToRmnX8GfLU", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/0Elfn8Lq0_g", group: "品牌／產品推廣" },
+      { url: "https://youtu.be/YhVL_J9Bx8U", group: "品牌／產品推廣" },
+
+      // 知識性節目
+      { url: "https://youtu.be/nftmHGYPkgY", group: "知識性節目" },
+      { url: "https://youtu.be/hC31zMbkfxQ", group: "知識性節目" },
+      { url: "https://youtu.be/wymOIboOnkM", group: "知識性節目" },
+      { url: "https://youtu.be/G02O5RguOPI", group: "知識性節目" },
+      { url: "https://youtu.be/1zZsWkwjH2M", group: "知識性節目" },
+      { url: "https://youtu.be/h-LwmlB48no", group: "知識性節目" },
+      { url: "https://youtu.be/edMpW32Tz1o", group: "知識性節目" },
+      { url: "https://youtu.be/ch1eIhXwTUk", group: "知識性節目" },
+      { url: "https://youtu.be/2kgUs3eTx4s", group: "知識性節目" },
+      { url: "https://youtu.be/WBWTl2fTZqc", group: "知識性節目" },
+
+      // 特別企劃
+      { url: "https://youtu.be/934HqXWimO4", group: "特別企劃" },
+      { url: "https://youtu.be/xMAXwkqqsdM", group: "特別企劃" },
+      { url: "https://youtu.be/-_-BnSz_8KI", group: "特別企劃" },
+      { url: "https://youtu.be/EwnL0hLkZCY", group: "特別企劃" },
+      { url: "https://youtu.be/vY3G_XZTtZQ", group: "特別企劃" },
+      { url: "https://youtu.be/fOg068IJtxg", group: "特別企劃" },
+
+      // 課程推廣
+      { url: "https://youtu.be/aVQuSoLvFOc", group: "課程推廣" },
+      { url: "https://youtu.be/wbGQRWRPBBA", group: "課程推廣" },
+      { url: "https://youtu.be/fuFCBjVr4Go", group: "課程推廣" },
+      { url: "https://youtu.be/CQrbwhM_69U", group: "課程推廣" },
+      { url: "https://youtu.be/8Zhv2JpOzi8", group: "課程推廣" },
+      { url: "https://youtu.be/HUW1DA0cyrU", group: "課程推廣" },
     ],
   },
   {
