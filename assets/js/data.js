@@ -272,6 +272,7 @@ const CHANNELS = [
       { name: "房屋裝潢", desc: "驗屋、客變、廚具與石材挑選、裝潢預算，以及張金鶚老師的買房觀念" },
       { name: "產品分享", desc: "家電開箱、好市多回購清單、潛水裝備收納等好物分享" },
       { name: "理財", desc: "信用卡帳單與消費習慣檢討" },
+      { name: "19again", desc: "品牌合作影片：HR 經理與營運長的團隊人事對談" },
       { name: "資訊種子", desc: "資訊種子培訓計畫的招生影片、海外參訪回顧與校友會活動紀錄" },
       { name: "個人創作", desc: "訪問紀錄片與個人企劃影片" },
     ],
@@ -310,6 +311,9 @@ const CHANNELS = [
 
       // 理財
       { url: "https://youtu.be/SouLEwrALEk", from: "#冰蹦拉 icebonla", group: "理財" },
+
+      // 19again
+      { url: "https://youtu.be/ujQ5r3k5bbo", from: "19again", group: "19again" },
 
       // 資訊種子
       { url: "https://youtu.be/Y2AL_mUfqqw", from: "資訊種子14th", group: "資訊種子" },
