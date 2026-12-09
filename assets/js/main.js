@@ -24,6 +24,9 @@ function norm(v, channel) {
   return o;
 }
 const channelById = (id) => CHANNELS.find((c) => c.id === id);
+// 頻道連結：單一頻道用 url，多頻道單位用 links
+const chLinks = (c) =>
+  c.links?.length ? c.links.map((l) => ({ label: `前往 ${l.name}`, url: l.url })) : c.url ? [{ label: "前往 YouTube 頻道", url: c.url }] : [];
 const allVideos = () => CHANNELS.flatMap((c) => (c.videos || []).map((v) => norm(v, c)));
 
 // 自動抓 YouTube 標題（有快取）
@@ -61,7 +64,7 @@ function avatarHTML(c) {
 
 function cardHTML(v, { vertical = false, showChannel = true } = {}) {
   const c = channelById(v.channel);
-  const label = [showChannel && c ? c.name : "", v.type || ""].filter(Boolean).join(" · ");
+  const label = [showChannel && c ? c.name : "", v.from || "", v.type || ""].filter(Boolean).join(" · ");
   const title = v.title
     ? `<span class="card-title">${esc(v.title)}</span>`
     : v.id
@@ -234,14 +237,14 @@ const pages = {
     }
     document.title = `${c.name} — ${SITE.name}`;
     $("#chHead").innerHTML = `<div class="ch-hero">${avatarHTML(c)}<div>
-        <span class="mono">合作頻道</span><h1>${esc(c.name)}</h1>
+        <span class="mono">${c.links?.length ? "合作單位" : "合作頻道"}</span><h1>${esc(c.name)}</h1>
         ${c.desc ? `<p>${esc(c.desc)}</p>` : ""}
-        <p><a class="more" href="${esc(c.url)}" target="_blank" rel="noopener">前往 YouTube 頻道 ↗</a></p>
+        <p class="ch-links">${chLinks(c).map((l) => `<a class="more" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>
       </div></div>`;
     const vids = (c.videos || []).map((v) => norm(v, c));
     $("#chVideos").innerHTML = vids.length
       ? `<div class="grid">${vids.map((v) => cardHTML(v, { showChannel: false })).join("")}</div>`
-      : emptyHTML(`這個頻道的作品正在整理中，可以先到 <a href="${esc(c.url)}" target="_blank" rel="noopener">YouTube 頻道</a> 觀看。`);
+      : emptyHTML(`這個頻道的作品正在整理中，可以先到 <a href="${esc(chLinks(c)[0]?.url || "#")}" target="_blank" rel="noopener">YouTube 頻道</a> 觀看。`);
   },
 
   shorts() {

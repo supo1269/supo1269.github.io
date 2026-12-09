@@ -186,6 +186,8 @@ body::after {
 .ch-hero { display: flex; align-items: center; gap: clamp(18px, 3vw, 32px); flex-wrap: wrap; }
 .ch-hero .avatar { width: clamp(80px, 12vw, 120px); height: clamp(80px, 12vw, 120px); font-size: 2rem; border: 2px solid var(--line); }
 .ch-hero h1 { font-size: clamp(2rem, 5vw, 3.6rem); }
+.ch-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 10px; }
+.ch-hero p { color: var(--muted); }
 .back { display: inline-block; margin-bottom: 28px; color: var(--muted); }
 .back:hover { color: var(--accent); }
 

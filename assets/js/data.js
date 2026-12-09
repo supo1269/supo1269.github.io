@@ -16,34 +16,42 @@ const SITE = {
   reel: {
     url: "https://youtu.be/4HPt08E-BpI",
     title: "阿兜仔出任務 EP2｜跟著斯坦爬上桃機第三航廈屋頂",
-    channel: "up360",
+    channel: "upmedia",
   },
 
   // 首頁「精選作品」：貼 YouTube 連結，建議 6～9 支
   featured: [
+    "https://youtu.be/yE_KjjnoYt8",
+    "https://youtu.be/c4wGKh3pV_A",
+    "https://youtu.be/ozCBmJSqsoY",
+    "https://youtu.be/MEFhI-7j4SM",
+    "https://youtu.be/qh6vVx5r21w",
     "https://youtu.be/4HPt08E-BpI",
   ],
 };
 
-// 合作頻道：影音作品頁的卡片、各頻道專屬頁都從這裡產生
+// 合作頻道／單位：影音作品頁的卡片、各頻道專屬頁都從這裡產生
+// 單一頻道寫 url；一個單位底下有多個頻道就寫 links（見世代傳媒）
 const CHANNELS = [
   {
-    id: "up360",
-    name: "上報360",
-    url: "https://www.youtube.com/channel/UCb6qOvESe_0MpH4W0VnvoLQ",
-    avatar: "https://yt3.googleusercontent.com/rjCugogAaT4nxAaCME2dNXX-Fvdp_0EFHjR6-OwcH1-oowrEFRQNOHubPoZ-ZHOpFrQUmJSy8Q=s240-c-k-c0x00ffffff-no-rj",
-    desc: "",
-    videos: [
-      { url: "https://youtu.be/4HPt08E-BpI", title: "阿兜仔出任務 EP2｜跟著斯坦爬上桃機第三航廈屋頂" },
+    id: "upmedia",
+    name: "世代傳媒",
+    avatar: "https://yt3.googleusercontent.com/yZwton7TcO02fs8quM0VomXCLYvC47zXiRTXoN0hEuNFQJQtNg1lS-8RnexTDEAFPFOupK6cfQ=s240-c-k-c0x00ffffff-no-rj",
+    desc: "旗下頻道：上報360、上報遊戲",
+    // 一個分類底下有多個頻道時，用 links 列出（頻道頁會出現多個連結按鈕）
+    links: [
+      { name: "上報360", url: "https://www.youtube.com/channel/UCb6qOvESe_0MpH4W0VnvoLQ" },
+      { name: "上報遊戲", url: "https://www.youtube.com/@themajorsix/featured" },
     ],
-  },
-  {
-    id: "upgame",
-    name: "上報遊戲",
-    url: "https://www.youtube.com/@themajorsix/featured",
-    avatar: "https://yt3.googleusercontent.com/alflpc3T_SB63IPnFaJ9hMgtHcQEMh1PX1Py_0FO2w966my_3vpgcX1HWu-MiNKFOe38Lv8bDt8=s240-c-k-c0x00ffffff-no-rj",
-    desc: "",
-    videos: [],
+    // from：影片實際上傳的頻道，會顯示在卡片上
+    videos: [
+      { url: "https://youtu.be/4HPt08E-BpI", title: "阿兜仔出任務 EP2｜跟著斯坦爬上桃機第三航廈屋頂", from: "上報360" },
+      { url: "https://youtu.be/yE_KjjnoYt8", from: "上報遊戲" },
+      { url: "https://youtu.be/c4wGKh3pV_A", from: "柏比熊" },
+      { url: "https://youtu.be/ozCBmJSqsoY", from: "上報360" },
+      { url: "https://youtu.be/MEFhI-7j4SM", from: "Garena Free Fire TW" },
+      { url: "https://youtu.be/qh6vVx5r21w", from: "上報 UP MEDIA" },
+    ],
   },
   {
     id: "19again",
