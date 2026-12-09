@@ -32,6 +32,7 @@ const SITE = {
 
 // 合作頻道／單位：影音作品頁的卡片、各頻道專屬頁都從這裡產生
 // 單一頻道寫 url；一個單位底下有多個頻道就寫 links（見世代傳媒）
+// 排列順序＝網站上的顯示順序（目前依合作時間由新到舊）
 const CHANNELS = [
   {
     id: "upmedia",
@@ -59,14 +60,6 @@ const CHANNELS = [
     ],
   },
   {
-    id: "19again",
-    name: "19again",
-    url: "https://www.youtube.com/@19again",
-    avatar: "https://yt3.googleusercontent.com/UBvNn4Lwua_6uFRa4fX3vSDodcK0vIyL9OOk7bXYgSJ6K5pMvohIcaksh-d_mJ1XPwm4WdO5lQ=s240-c-k-c0x00ffffff-no-rj",
-    desc: "",
-    videos: [],
-  },
-  {
     id: "snowei",
     name: "雪薇英文",
     url: "https://www.youtube.com/@snoweienglish",
@@ -84,18 +77,61 @@ const CHANNELS = [
     ],
   },
   {
-    id: "mefa",
-    name: "MEFA 蒙特梭利教育發展學會",
-    url: "https://www.youtube.com/channel/UCdNbBTi1bF80JhwTzB7m6jg",
-    avatar: "https://yt3.googleusercontent.com/CGNCxRDToIkUQcJU4sA5_rc-W2VA0tBV7s8x3F0b5tHd4glId1UsCDwZFKPblQSNZaiw_oLNxw=s240-c-k-c0x00ffffff-no-rj",
-    desc: "",
-    videos: [],
-  },
-  {
     id: "chienchien",
     name: "茜茜與人夫謙 Chien&Chien",
-    url: "https://www.youtube.com/channel/UCJK_IYZyrQAf3UwYmvW0kHg",
+    url: "https://www.youtube.com/@ChienChien99",
     avatar: "https://yt3.googleusercontent.com/B5Nxq_FBRKIjc5x4P6BnLDnxFYuftI38hBeOGzLnLn-0-U1mHFZZ5B2Rx-DXOKBiFbe7PIpbIQ=s240-c-k-c0x00ffffff-no-rj",
+    desc: "",
+    info: {
+      subs: "9.24 萬",
+      content: ["育兒生活", "好物分享", "裝潢設計"],
+      period: "2023.05 – 2024.03",
+    },
+    videos: [
+      { url: "https://youtu.be/cdsTbis6thg" },
+      { url: "https://youtu.be/6xzFJovvkEA" },
+      { url: "https://youtu.be/jJ1k6GTq3Bw" },
+    ],
+  },
+  {
+    id: "mefa",
+    name: "MEFA 蒙特梭利教育發展學會",
+    url: "https://www.youtube.com/@mefa",
+    avatar: "https://yt3.googleusercontent.com/CGNCxRDToIkUQcJU4sA5_rc-W2VA0tBV7s8x3F0b5tHd4glId1UsCDwZFKPblQSNZaiw_oLNxw=s240-c-k-c0x00ffffff-no-rj",
+    desc: "",
+    info: {
+      subs: "2,690",
+      content: ["育兒教育", "線上課程製作"],
+      period: "2021.02 – 2023.05",
+    },
+    videos: [
+      { url: "https://youtu.be/WGO6SQtx3Xc" },
+      { url: "https://youtu.be/38ZnYQnaxf0" },
+      { url: "https://youtu.be/SgrkSmxbV0w" },
+    ],
+  },
+  {
+    id: "icebonla",
+    name: "#冰蹦拉 icebonla",
+    url: "https://www.youtube.com/@icebonla",
+    avatar: "https://yt3.googleusercontent.com/ytc/AIdro_lLza63TCKfnK5kf9-xElDbd83W-YhveC-h6iIFXbrtTcA=s240-c-k-c0x00ffffff-no-rj",
+    desc: "",
+    info: {
+      subs: "19.3 萬",
+      content: ["旅遊紀錄", "好物分享", "生活理財", "房間裝潢"],
+      period: "2020.06 – 2021.02",
+    },
+    videos: [
+      { url: "https://youtu.be/o4a-KDRd7HQ" },
+      { url: "https://youtu.be/CUctq9rjE6M" },
+      { url: "https://youtu.be/-aflDFqIbBc" },
+    ],
+  },
+  {
+    id: "19again",
+    name: "19again",
+    url: "https://www.youtube.com/@19again",
+    avatar: "https://yt3.googleusercontent.com/UBvNn4Lwua_6uFRa4fX3vSDodcK0vIyL9OOk7bXYgSJ6K5pMvohIcaksh-d_mJ1XPwm4WdO5lQ=s240-c-k-c0x00ffffff-no-rj",
     desc: "",
     videos: [],
   },
