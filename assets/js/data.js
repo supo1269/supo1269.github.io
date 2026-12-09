@@ -266,10 +266,48 @@ const CHANNELS = [
         avatar: "https://yt3.googleusercontent.com/UBvNn4Lwua_6uFRa4fX3vSDodcK0vIyL9OOk7bXYgSJ6K5pMvohIcaksh-d_mJ1XPwm4WdO5lQ=s240-c-k-c0x00ffffff-no-rj",
       },
     ],
+    // 頻道頁的分段（目前都是 #冰蹦拉 icebonla 的作品）
+    groups: [
+      { name: "旅遊生活", desc: "飯店開箱、手作體驗、淨海活動與生活紀錄" },
+      { name: "房屋裝潢", desc: "驗屋、客變、廚具與石材挑選、裝潢預算，以及張金鶚老師的買房觀念" },
+      { name: "產品分享", desc: "家電開箱、好市多回購清單、潛水裝備收納等好物分享" },
+      { name: "理財", desc: "信用卡帳單與消費習慣檢討" },
+    ],
+    // 前三支會出現在影音作品頁的區塊
     videos: [
-      { url: "https://youtu.be/o4a-KDRd7HQ", from: "#冰蹦拉 icebonla" },
-      { url: "https://youtu.be/CUctq9rjE6M", from: "#冰蹦拉 icebonla" },
-      { url: "https://youtu.be/-aflDFqIbBc", from: "#冰蹦拉 icebonla" },
+      { url: "https://youtu.be/o4a-KDRd7HQ", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/CUctq9rjE6M", from: "#冰蹦拉 icebonla", group: "產品分享" },
+      { url: "https://youtu.be/HFwZx1FSvbw", from: "#冰蹦拉 icebonla", group: "旅遊生活" },
+
+      // 旅遊生活
+      { url: "https://youtu.be/bv0yeT-o27o", from: "#冰蹦拉 icebonla", group: "旅遊生活" },
+      { url: "https://youtu.be/aGzkwwlOURw", from: "#冰蹦拉 icebonla", group: "旅遊生活" },
+      { url: "https://youtu.be/3J1Pc1GYKwM", from: "#冰蹦拉 icebonla", group: "旅遊生活" },
+      { url: "https://youtu.be/tiQF5oFBQYE", from: "#冰蹦拉 icebonla", group: "旅遊生活" },
+      { url: "https://youtu.be/SKlSS7hlhx4", from: "#冰蹦拉 icebonla", group: "旅遊生活" },
+      { url: "https://youtu.be/CdfnMFpqhr0", from: "#冰蹦拉 icebonla", group: "旅遊生活" },
+
+      // 房屋裝潢
+      { url: "https://youtu.be/zLjLcQS8WSA", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/qHhUvLlJeP4", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/-aflDFqIbBc", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/1gHDMtzRlvA", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/NU_iWLJSz_M", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/OcFzVWp1cJA", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/PGL-td5H83c", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/kSfRX1IlY8o", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/4AuhyU99WAE", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/noGYmjaOQ9c", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+      { url: "https://youtu.be/_S79LxjwQVU", from: "#冰蹦拉 icebonla", group: "房屋裝潢" },
+
+      // 產品分享
+      { url: "https://youtu.be/jt2EwzgzI8Y", from: "#冰蹦拉 icebonla", group: "產品分享" },
+      { url: "https://youtu.be/2hGzMH_GqY4", from: "#冰蹦拉 icebonla", group: "產品分享" },
+      { url: "https://youtu.be/tjkSAQ9gfpw", from: "#冰蹦拉 icebonla", group: "產品分享" },
+      { url: "https://youtu.be/gUJSrCGWHvg", from: "#冰蹦拉 icebonla", group: "產品分享" },
+
+      // 理財
+      { url: "https://youtu.be/SouLEwrALEk", from: "#冰蹦拉 icebonla", group: "理財" },
     ],
   },
 ];
