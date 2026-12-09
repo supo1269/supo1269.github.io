@@ -111,29 +111,33 @@ const CHANNELS = [
     ],
   },
   {
-    id: "icebonla",
-    name: "#冰蹦拉 icebonla",
-    url: "https://www.youtube.com/@icebonla",
-    avatar: "https://yt3.googleusercontent.com/ytc/AIdro_lLza63TCKfnK5kf9-xElDbd83W-YhveC-h6iIFXbrtTcA=s240-c-k-c0x00ffffff-no-rj",
-    desc: "",
-    info: {
-      subs: "19.3 萬",
-      content: ["旅遊紀錄", "好物分享", "生活理財", "房間裝潢"],
-      period: "2020.06 – 2021.02",
-    },
-    videos: [
-      { url: "https://youtu.be/o4a-KDRd7HQ" },
-      { url: "https://youtu.be/CUctq9rjE6M" },
-      { url: "https://youtu.be/-aflDFqIbBc" },
+    id: "others",
+    name: "其他合作作品",
+    avatar: "",
+    desc: "包含 #冰蹦拉 icebonla、19again",
+    // 每個頻道可以各自附上 info，會顯示在這個分類的頁面上
+    links: [
+      {
+        name: "#冰蹦拉 icebonla",
+        url: "https://www.youtube.com/@icebonla",
+        avatar: "https://yt3.googleusercontent.com/ytc/AIdro_lLza63TCKfnK5kf9-xElDbd83W-YhveC-h6iIFXbrtTcA=s240-c-k-c0x00ffffff-no-rj",
+        info: {
+          subs: "19.3 萬",
+          content: ["旅遊紀錄", "好物分享", "生活理財", "房間裝潢"],
+          period: "2020.06 – 2021.02",
+        },
+      },
+      {
+        name: "19again",
+        url: "https://www.youtube.com/@19again",
+        avatar: "https://yt3.googleusercontent.com/UBvNn4Lwua_6uFRa4fX3vSDodcK0vIyL9OOk7bXYgSJ6K5pMvohIcaksh-d_mJ1XPwm4WdO5lQ=s240-c-k-c0x00ffffff-no-rj",
+      },
     ],
-  },
-  {
-    id: "19again",
-    name: "19again",
-    url: "https://www.youtube.com/@19again",
-    avatar: "https://yt3.googleusercontent.com/UBvNn4Lwua_6uFRa4fX3vSDodcK0vIyL9OOk7bXYgSJ6K5pMvohIcaksh-d_mJ1XPwm4WdO5lQ=s240-c-k-c0x00ffffff-no-rj",
-    desc: "",
-    videos: [],
+    videos: [
+      { url: "https://youtu.be/o4a-KDRd7HQ", from: "#冰蹦拉 icebonla" },
+      { url: "https://youtu.be/CUctq9rjE6M", from: "#冰蹦拉 icebonla" },
+      { url: "https://youtu.be/-aflDFqIbBc", from: "#冰蹦拉 icebonla" },
+    ],
   },
 ];
 

@@ -57,9 +57,26 @@ function fillTitles(root = document) {
 /* ---------- 產生 HTML ---------- */
 function avatarHTML(c) {
   const initial = esc(c.name.trim()[0]);
-  return `<span class="avatar">${
-    c.avatar ? `<img src="${esc(c.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${initial}'))">` : initial
-  }</span>`;
+  const img = (src) => `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
+  if (!c.avatar) {
+    const subs = (c.links || []).filter((l) => l.avatar).slice(0, 2);
+    if (subs.length > 1) return `<span class="avatar avatar-stack">${subs.map((l) => img(l.avatar)).join("")}</span>`;
+    return `<span class="avatar">${initial}</span>`;
+  }
+  return `<span class="avatar">${img(c.avatar)}</span>`;
+}
+
+// 分類底下各頻道的資訊（頻道頁用）
+function membersHTML(c) {
+  const list = (c.links || []).filter((l) => l.info || l.avatar);
+  if (!list.length) return "";
+  return `<ul class="members">${list
+    .map(
+      (l) => `<li>${avatarHTML({ name: l.name, avatar: l.avatar })}<div>
+        <a class="member-name" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>
+        ${infoHTML(l)}</div></li>`
+    )
+    .join("")}</ul>`;
 }
 
 function cardHTML(v, { vertical = false, showChannel = true } = {}) {
@@ -193,7 +210,7 @@ const pages = {
 
   works() {
     const total = allVideos().length;
-    $("#count").textContent = `${CHANNELS.length} 個合作頻道${total ? ` · ${total} 支作品` : ""}`;
+    $("#count").textContent = `${CHANNELS.length} 個合作單位${total ? ` · ${total} 支作品` : ""}`;
 
     $("#channelCards").innerHTML = CHANNELS.map(
       (c) => `<a class="ch-card reveal" href="channel.html?c=${c.id}">
@@ -213,7 +230,7 @@ const pages = {
         .map((c) => {
           const vids = c.videos.slice(0, 3).map((v) => norm(v, c));
           return `<section class="ch-section sec">
-            <div class="sec-head reveal"><div class="ch-title">${avatarHTML(c)}<div><h2>${esc(c.name)}</h2>${infoHTML(c)}</div></div>
+            <div class="sec-head reveal"><div class="ch-title">${avatarHTML(c)}<div><h2>${esc(c.name)}</h2>${infoHTML(c) || (c.desc ? `<p class="ch-desc">${esc(c.desc)}</p>` : "")}</div></div>
             <a class="more" href="channel.html?c=${c.id}">看全部 ${c.videos.length} 支 →</a></div>
             <div class="grid">${vids.map((v) => cardHTML(v, { showChannel: false })).join("")}</div>
           </section>`;
@@ -251,7 +268,7 @@ const pages = {
         <span class="mono">${c.links?.length ? "合作單位" : "合作頻道"}</span><h1>${esc(c.name)}</h1>
         ${c.desc ? `<p>${esc(c.desc)}</p>` : ""}
         ${infoHTML(c)}
-        <p class="ch-links">${chLinks(c).map((l) => `<a class="more" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>
+        ${membersHTML(c) || `<p class="ch-links">${chLinks(c).map((l) => `<a class="more" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>`}
       </div></div>`;
     const vids = (c.videos || []).map((v) => norm(v, c));
     $("#chVideos").innerHTML = vids.length

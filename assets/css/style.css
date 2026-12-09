@@ -186,6 +186,19 @@ body::after {
 .ch-title { display: flex; align-items: center; gap: 18px; }
 .ch-title .avatar { width: 64px; height: 64px; }
 
+.avatar-stack { position: relative; background: transparent; overflow: visible; }
+.avatar-stack img { position: absolute; width: 70%; height: 70%; border-radius: 50%; border: 2px solid var(--bg-2); }
+.avatar-stack img:first-child { left: 0; top: 0; }
+.avatar-stack img:last-child { right: 0; bottom: 0; }
+.ch-desc { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+
+.members { display: grid; gap: 12px; margin-top: 20px; }
+.members li { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.members .avatar, .ch-hero .members .avatar { width: 48px; height: 48px; font-size: 1rem; border: 0; }
+.member-name { font-weight: 700; font-size: 1.05rem; }
+.member-name:hover { color: var(--accent); }
+.members .info { margin-top: 6px; }
+
 /* 合作資訊 */
 .info { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 10px; }
 .info div { display: flex; align-items: center; gap: 10px; }
