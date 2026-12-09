@@ -135,6 +135,7 @@ const CHANNELS = [
       { url: "https://youtu.be/HdIm5VBJlec", group: "剪輯為主" },
       { url: "https://youtu.be/wdzZUpBhN7c", group: "剪輯為主" },
       { url: "https://youtu.be/DDeEP6FgKIU", group: "剪輯為主" },
+      { url: "https://youtu.be/6xzFJovvkEA", group: "剪輯為主" },
 
       // 企劃為主
       { url: "https://youtu.be/HzuEtKcTLdQ", group: "企劃為主" },
@@ -148,8 +149,6 @@ const CHANNELS = [
       { url: "https://youtu.be/8kRjHMMtsug", group: "企劃為主" },
       { url: "https://youtu.be/DPnhgT6OVDg", group: "企劃為主" },
 
-      // 沒有分類的影片（會出現在頻道頁最後的「其他」）
-      { url: "https://youtu.be/6xzFJovvkEA" },
     ],
   },
   {
