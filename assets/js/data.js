@@ -247,7 +247,7 @@ const CHANNELS = [
     id: "others",
     name: "其他合作作品",
     avatar: "",
-    desc: "包含 #冰蹦拉 icebonla、19again",
+    desc: "包含 #冰蹦拉 icebonla、19again、資訊種子與個人創作",
     // 每個頻道可以各自附上 info，會顯示在這個分類的頁面上
     links: [
       {
@@ -266,12 +266,14 @@ const CHANNELS = [
         avatar: "https://yt3.googleusercontent.com/UBvNn4Lwua_6uFRa4fX3vSDodcK0vIyL9OOk7bXYgSJ6K5pMvohIcaksh-d_mJ1XPwm4WdO5lQ=s240-c-k-c0x00ffffff-no-rj",
       },
     ],
-    // 頻道頁的分段（目前都是 #冰蹦拉 icebonla 的作品）
+    // 頻道頁的分段
     groups: [
       { name: "旅遊生活", desc: "飯店開箱、手作體驗、淨海活動與生活紀錄" },
       { name: "房屋裝潢", desc: "驗屋、客變、廚具與石材挑選、裝潢預算，以及張金鶚老師的買房觀念" },
       { name: "產品分享", desc: "家電開箱、好市多回購清單、潛水裝備收納等好物分享" },
       { name: "理財", desc: "信用卡帳單與消費習慣檢討" },
+      { name: "資訊種子", desc: "資訊種子培訓計畫的招生影片、海外參訪回顧與校友會活動紀錄" },
+      { name: "個人創作", desc: "訪問紀錄片與個人企劃影片" },
     ],
     // 前三支會出現在影音作品頁的區塊
     videos: [
@@ -308,6 +310,19 @@ const CHANNELS = [
 
       // 理財
       { url: "https://youtu.be/SouLEwrALEk", from: "#冰蹦拉 icebonla", group: "理財" },
+
+      // 資訊種子
+      { url: "https://youtu.be/Y2AL_mUfqqw", from: "資訊種子14th", group: "資訊種子" },
+      { url: "https://youtu.be/XcePqC0ChDw", from: "個人頻道", group: "資訊種子" },
+      { url: "https://youtu.be/p86as4fQjwA", from: "資訊種子學苑校友會", group: "資訊種子" },
+      { url: "https://youtu.be/35vZ5Ow2iGQ", from: "資訊種子學苑校友會", group: "資訊種子" },
+      { url: "https://youtu.be/Wj7JegnPEoU", from: "資訊種子學苑校友會", group: "資訊種子" },
+      { url: "https://youtu.be/sIWlmBjb1E8", from: "資訊種子學苑校友會", group: "資訊種子" },
+      { url: "https://youtu.be/nPMxrfAMLhY", from: "資訊種子學苑校友會", group: "資訊種子" },
+
+      // 個人創作
+      { url: "https://youtu.be/wl4NTg7hj58", from: "個人頻道", group: "個人創作" },
+      { url: "https://youtu.be/AlHfncDU0O8", from: "個人頻道", group: "個人創作" },
     ],
   },
 ];
