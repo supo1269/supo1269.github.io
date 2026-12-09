@@ -216,6 +216,7 @@ const CHANNELS = [
       { url: "https://youtu.be/2kgUs3eTx4s", group: "知識性節目" },
       { url: "https://youtu.be/WBWTl2fTZqc", group: "知識性節目" },
       { url: "https://youtu.be/0lp_sKeNLcI", group: "知識性節目" },
+      { url: "https://youtu.be/iuv8yPAWXt0", group: "知識性節目" },
 
       // 特別企劃
       { url: "https://youtu.be/934HqXWimO4", group: "特別企劃" },
@@ -235,6 +236,11 @@ const CHANNELS = [
       { url: "https://youtu.be/HUW1DA0cyrU", group: "課程推廣" },
       { url: "https://youtu.be/ER_UKm--3xk", group: "課程推廣" },
       { url: "https://youtu.be/rfUskm9TiRs", group: "課程推廣" },
+      { url: "https://youtu.be/Qw1juZ4mwMk", group: "課程推廣" },
+      { url: "https://youtu.be/WRFrViW8cqc", group: "課程推廣" },
+      { url: "https://youtu.be/56X3Hu9iMSM", group: "課程推廣" },
+      { url: "https://youtu.be/0EyB85jpAiY", group: "課程推廣" },
+      { url: "https://youtu.be/UgTYYn6P-VI", group: "課程推廣" },
     ],
   },
   {
