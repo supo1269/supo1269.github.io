@@ -183,7 +183,7 @@ const CHANNELS = [
     groups: [
       { name: "品牌／產品推廣", desc: "品牌形象片、《MEFA X 小黑啤》文化寶盒、名師聯名合作、《哈囉！時間的魔法師》嘖嘖集資" },
       { name: "知識性節目", desc: "《迷思思密達》蒙特梭利教育迷思破解系列" },
-      { name: "特別企劃", desc: "《Hello Kiddo MEFA 到你家》家庭拜訪、MEFA 街訪" },
+      { name: "特別企劃", desc: "《Hello Kiddo MEFA 到你家》家庭拜訪、MEFA 街訪、《有種來尬聊》" },
       { name: "課程推廣", desc: "《MEFA試試看》、《蒙特梭利美語大解密》課程介紹與教具示範" },
     ],
     // 前三支會出現在影音作品頁的區塊
@@ -215,6 +215,7 @@ const CHANNELS = [
       { url: "https://youtu.be/ch1eIhXwTUk", group: "知識性節目" },
       { url: "https://youtu.be/2kgUs3eTx4s", group: "知識性節目" },
       { url: "https://youtu.be/WBWTl2fTZqc", group: "知識性節目" },
+      { url: "https://youtu.be/0lp_sKeNLcI", group: "知識性節目" },
 
       // 特別企劃
       { url: "https://youtu.be/934HqXWimO4", group: "特別企劃" },
@@ -223,6 +224,7 @@ const CHANNELS = [
       { url: "https://youtu.be/EwnL0hLkZCY", group: "特別企劃" },
       { url: "https://youtu.be/vY3G_XZTtZQ", group: "特別企劃" },
       { url: "https://youtu.be/fOg068IJtxg", group: "特別企劃" },
+      { url: "https://youtu.be/_o__5pym1vo", group: "特別企劃" },
 
       // 課程推廣
       { url: "https://youtu.be/aVQuSoLvFOc", group: "課程推廣" },
@@ -231,6 +233,8 @@ const CHANNELS = [
       { url: "https://youtu.be/CQrbwhM_69U", group: "課程推廣" },
       { url: "https://youtu.be/8Zhv2JpOzi8", group: "課程推廣" },
       { url: "https://youtu.be/HUW1DA0cyrU", group: "課程推廣" },
+      { url: "https://youtu.be/ER_UKm--3xk", group: "課程推廣" },
+      { url: "https://youtu.be/rfUskm9TiRs", group: "課程推廣" },
     ],
   },
   {
