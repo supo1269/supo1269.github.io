@@ -49,14 +49,40 @@ const CHANNELS = [
       { name: "上報360", url: "https://www.youtube.com/channel/UCb6qOvESe_0MpH4W0VnvoLQ" },
       { name: "上報遊戲", url: "https://www.youtube.com/@themajorsix/featured" },
     ],
+    // 頻道頁的分段：影片的 group 對應這裡的 name（沒有分段的頻道不用寫）
+    groups: [
+      { name: "電競", desc: "《六都電競News》、《六都特派員》與 Free Fire 台灣代表隊 FFRS 系列" },
+      { name: "時事訪談", desc: "《人生逍姚遊》、《大健康世代》政治、城市、健康議題訪談節目" },
+      { name: "商案企劃", desc: "政府機關廣編企劃、品牌合作與活動紀錄" },
+    ],
     // from：影片實際上傳的頻道，會顯示在卡片上
+    // 前三支會出現在影音作品頁的世代傳媒區塊
     videos: [
-      { url: "https://youtu.be/4HPt08E-BpI", title: "阿兜仔出任務 EP2｜跟著斯坦爬上桃機第三航廈屋頂", from: "上報360" },
-      { url: "https://youtu.be/yE_KjjnoYt8", from: "上報遊戲" },
-      { url: "https://youtu.be/c4wGKh3pV_A", from: "柏比熊" },
-      { url: "https://youtu.be/ozCBmJSqsoY", from: "上報360" },
-      { url: "https://youtu.be/MEFhI-7j4SM", from: "Garena Free Fire TW" },
-      { url: "https://youtu.be/qh6vVx5r21w", from: "上報 UP MEDIA" },
+      { url: "https://youtu.be/4HPt08E-BpI", title: "阿兜仔出任務 EP2｜跟著斯坦爬上桃機第三航廈屋頂", from: "上報360", group: "商案企劃" },
+      { url: "https://youtu.be/yE_KjjnoYt8", from: "上報遊戲", group: "電競" },
+      { url: "https://youtu.be/ozCBmJSqsoY", from: "上報360", group: "時事訪談" },
+      { url: "https://youtu.be/c4wGKh3pV_A", from: "柏比熊", group: "商案企劃" },
+      { url: "https://youtu.be/MEFhI-7j4SM", from: "Garena Free Fire TW", group: "電競" },
+      { url: "https://youtu.be/qh6vVx5r21w", from: "上報 UP MEDIA", group: "商案企劃" },
+
+      // 電競
+      { url: "https://youtu.be/2psfSBRBZ9M", from: "上報遊戲", group: "電競" },
+      { url: "https://youtu.be/1WT9cA6Po-c", from: "上報遊戲", group: "電競" },
+      { url: "https://youtu.be/L3mtGI3SGbA", from: "Garena Free Fire TW", group: "電競" },
+      { url: "https://youtu.be/Thd_YKbj40E", from: "Garena Free Fire TW", group: "電競" },
+      { url: "https://youtu.be/USZT8n4feqM", from: "Garena Free Fire TW", group: "電競" },
+
+      // 時事訪談
+      { url: "https://youtu.be/NVjFefwH-0w", from: "上報360", group: "時事訪談" },
+      { url: "https://youtu.be/4scnwvGbuH4", from: "上報360", group: "時事訪談" },
+      { url: "https://youtu.be/xMFNmVFtU00", from: "上報360", group: "時事訪談" },
+      { url: "https://youtu.be/3tuFepE9f_0", from: "上報360", group: "時事訪談" },
+      { url: "https://youtu.be/QItGZOwTSW8", from: "上報360", group: "時事訪談" },
+      { url: "https://youtu.be/clmUn25pe0g", from: "上報360", group: "時事訪談" },
+      { url: "https://youtu.be/Rxh_uU7UeQY", from: "上報360", group: "時事訪談" },
+
+      // 商案企劃
+      { url: "https://youtu.be/EhznTIFtK3U", from: "上報 UP MEDIA", group: "商案企劃" },
     ],
   },
   {

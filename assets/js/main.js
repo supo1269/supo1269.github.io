@@ -271,8 +271,33 @@ const pages = {
         ${membersHTML(c) || `<p class="ch-links">${chLinks(c).map((l) => `<a class="more" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>`}
       </div></div>`;
     const vids = (c.videos || []).map((v) => norm(v, c));
+    const grid = (list) => `<div class="grid">${list.map((v) => cardHTML(v, { showChannel: false })).join("")}</div>`;
+    // 有設定分段就依分段顯示，沒有分到段的放最後
+    const groupsHTML = () => {
+      const names = c.groups.map((g) => g.name);
+      const rest = vids.filter((v) => !names.includes(v.group));
+      const parts = c.groups.map((g) => ({ ...g, list: vids.filter((v) => v.group === g.name) }));
+      if (rest.length) parts.push({ name: "其他", list: rest });
+      const used = parts.filter((g) => g.list.length);
+      const nav = `<nav class="group-nav reveal">${used
+        .map((g, i) => `<a href="#g${i}">${esc(g.name)}<span>${g.list.length}</span></a>`)
+        .join("")}</nav>`;
+      return (
+        nav +
+        used
+          .map(
+            (g, i) => `<section class="vgroup" id="g${i}">
+              <div class="vgroup-head reveal"><span class="mono">${String(i + 1).padStart(2, "0")}</span>
+              <div><h2>${esc(g.name)} <small>${g.list.length} 支</small></h2>${g.desc ? `<p>${esc(g.desc)}</p>` : ""}</div></div>
+              ${grid(g.list)}</section>`
+          )
+          .join("")
+      );
+    };
     $("#chVideos").innerHTML = vids.length
-      ? `<div class="grid">${vids.map((v) => cardHTML(v, { showChannel: false })).join("")}</div>`
+      ? c.groups?.length
+        ? groupsHTML()
+        : grid(vids)
       : emptyHTML(`這個頻道的作品正在整理中，可以先到 <a href="${esc(chLinks(c)[0]?.url || "#")}" target="_blank" rel="noopener">YouTube 頻道</a> 觀看。`);
   },
 
