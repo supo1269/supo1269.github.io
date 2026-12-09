@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=202612091630" />
+  <link rel="stylesheet" href="assets/css/style.css?v=202612091632" />
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="home">
@@ -45,15 +45,18 @@
       </div>
     </section>
 
-    <section class="wrap">
-      <div class="reel reveal">
-        <span class="c3"></span><span class="c4"></span>
-        <button class="player" id="reelPlayer" aria-label="播放代表作"><span class="play"></span></button>
+    <section class="wrap reel-layout">
+      <div class="reel-main">
+        <div class="reel reveal">
+          <span class="c3"></span><span class="c4"></span>
+          <button class="player" id="reelPlayer" aria-label="播放代表作"><span class="play"></span></button>
+        </div>
+        <div class="reel-caption">
+          <span class="mono">● 代表作品 / <span id="reelChannel"></span></span>
+          <strong id="reelTitle"></strong>
+        </div>
       </div>
-      <div class="reel-caption">
-        <span class="mono">● 代表作品 / <span id="reelChannel"></span></span>
-        <strong id="reelTitle"></strong>
-      </div>
+      <aside class="reel-info reveal" id="reelInfo" hidden></aside>
     </section>
 
     <section class="sec">
@@ -91,7 +94,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=202612091630"></script>
-  <script src="assets/js/main.js?v=202612091630"></script>
+  <script src="assets/js/data.js?v=202612091632"></script>
+  <script src="assets/js/main.js?v=202612091632"></script>
 </body>
 </html>

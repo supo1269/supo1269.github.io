@@ -180,6 +180,23 @@ const pages = {
       player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${reel.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="代表作影片"></iframe>`;
     }, { once: true });
     $("#reelTitle").textContent = reel.title || "";
+    // 代表作右側資訊欄
+    const info = SITE.reel.info || [];
+    if (info.length) {
+      const box = $("#reelInfo");
+      box.hidden = false;
+      box.innerHTML = info
+        .map(
+          (sec) => `<section class="ri-sec">
+            <h3 class="mono">${esc(sec.title)}</h3>
+            ${sec.items ? `<ul class="ri-list">${sec.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+            ${sec.rows ? `<dl class="ri-rows">${sec.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+            ${sec.stats ? `<div class="ri-stats">${sec.stats.map(([k, n, u]) => `<div><strong>${esc(n)}<small>${esc(u || "")}</small></strong><span>${esc(k)}</span></div>`).join("")}</div>` : ""}
+            ${sec.note ? `<p class="ri-note">${esc(sec.note)}</p>` : ""}
+          </section>`
+        )
+        .join("");
+    }
     const rc = channelById(reel.channel);
     $("#reelChannel").textContent = rc ? rc.name : "";
 
