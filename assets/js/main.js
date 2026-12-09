@@ -288,7 +288,8 @@ const pages = {
           .map(
             (g, i) => `<section class="vgroup" id="g${i}">
               <div class="vgroup-head reveal"><span class="mono">${String(i + 1).padStart(2, "0")}</span>
-              <div><h2>${esc(g.name)} <small>${g.list.length} 支</small></h2>${g.desc ? `<p>${esc(g.desc)}</p>` : ""}</div></div>
+              <div><h2>${esc(g.name)} <small>${g.list.length} 支</small></h2>${g.desc ? `<p>${esc(g.desc)}</p>` : ""}
+              ${g.roles?.length ? `<div class="roles"><span class="mono">負責項目</span><ul>${g.roles.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}</div></div>
               ${grid(g.list)}</section>`
           )
           .join("")

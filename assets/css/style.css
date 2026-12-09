@@ -228,6 +228,12 @@ body::after {
 .vgroup-head small { font-family: var(--mono); font-size: .8rem; font-weight: 400; color: var(--muted); margin-left: 8px; }
 .vgroup-head p { color: var(--muted); margin-top: 4px; }
 
+.roles { margin-top: 14px; }
+.roles .mono { display: block; margin-bottom: 8px; }
+.roles ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.roles li { font-size: .9rem; padding: 6px 14px 6px 12px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
+.roles li::before { content: "✓"; color: var(--accent); margin-right: 8px; font-weight: 700; }
+
 /* 篩選 */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .filter { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); transition: all .2s; }

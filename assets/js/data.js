@@ -113,10 +113,43 @@ const CHANNELS = [
       content: ["育兒生活", "好物分享", "裝潢設計"],
       period: "2023.05 – 2024.03",
     },
+    // roles：這一類作品的負責項目，會列在頻道頁的分段標題下
+    groups: [
+      {
+        name: "剪輯為主",
+        roles: ["影片拍攝", "燈光架設", "影片後期製作：剪輯、調色、字卡特效", "影片封面製作：標題設計、封面設計"],
+      },
+      {
+        name: "企劃為主",
+        roles: ["腳本發想與撰寫", "影音拍攝與燈光架設", "影片封面製作：標題設計、封面設計"],
+      },
+    ],
+    // 前三支會出現在影音作品頁的區塊
     videos: [
-      { url: "https://youtu.be/cdsTbis6thg" },
+      { url: "https://youtu.be/jJ1k6GTq3Bw", group: "剪輯為主" },
+      { url: "https://youtu.be/cdsTbis6thg", group: "企劃為主" },
+      { url: "https://youtu.be/Q68GwlnVGf8", group: "剪輯為主" },
+
+      // 剪輯為主
+      { url: "https://youtu.be/B4ePP__J-HI", group: "剪輯為主" },
+      { url: "https://youtu.be/HdIm5VBJlec", group: "剪輯為主" },
+      { url: "https://youtu.be/wdzZUpBhN7c", group: "剪輯為主" },
+      { url: "https://youtu.be/DDeEP6FgKIU", group: "剪輯為主" },
+
+      // 企劃為主
+      { url: "https://youtu.be/HzuEtKcTLdQ", group: "企劃為主" },
+      { url: "https://youtu.be/ynRUkyoCJC0", group: "企劃為主" },
+      { url: "https://youtu.be/am-5oag-Qp0", group: "企劃為主" },
+      { url: "https://youtu.be/JAci2t5ttH8", group: "企劃為主" },
+      { url: "https://youtu.be/ptrBATvRzs4", group: "企劃為主" },
+      { url: "https://youtu.be/09fhZny0E1A", group: "企劃為主" },
+      { url: "https://youtu.be/zKfZZM4Vank", group: "企劃為主" },
+      { url: "https://youtu.be/6jQ8o2WoC3o", group: "企劃為主" },
+      { url: "https://youtu.be/8kRjHMMtsug", group: "企劃為主" },
+      { url: "https://youtu.be/DPnhgT6OVDg", group: "企劃為主" },
+
+      // 沒有分類的影片（會出現在頻道頁最後的「其他」）
       { url: "https://youtu.be/6xzFJovvkEA" },
-      { url: "https://youtu.be/jJ1k6GTq3Bw" },
     ],
   },
   {
