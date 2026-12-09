@@ -96,10 +96,28 @@ const CHANNELS = [
       content: ["課程宣傳片", "案例分享"],
       period: "2023.10 – 2026.01",
     },
+    groups: [
+      { name: "課程宣傳片", desc: "多益聽力、多益閱讀、公職英文與單字課程介紹" },
+      { name: "學員案例分享", desc: "多益、公職考試學員的真實上榜與進步故事" },
+    ],
+    // 前三支會出現在影音作品頁的區塊
     videos: [
-      { url: "https://youtu.be/dAUdyEmGm0Q" },
-      { url: "https://youtu.be/_t70f9gRoBY" },
-      { url: "https://youtu.be/w70I8CID4oQ" },
+      { url: "https://youtu.be/dAUdyEmGm0Q", group: "課程宣傳片" },
+      { url: "https://youtu.be/_t70f9gRoBY", group: "學員案例分享" },
+      { url: "https://youtu.be/w70I8CID4oQ", group: "課程宣傳片" },
+
+      // 課程宣傳片
+      { url: "https://youtu.be/npyfwOcFB4A", group: "課程宣傳片" },
+      { url: "https://youtu.be/CGLJ4ck3inA", group: "課程宣傳片" },
+
+      // 學員案例分享
+      { url: "https://youtu.be/fn_E9sOsjcE", group: "學員案例分享" },
+      { url: "https://youtu.be/ShIZ2Nh7a0s", group: "學員案例分享" },
+      { url: "https://youtu.be/BJKELj39Zw4", group: "學員案例分享" },
+      { url: "https://youtu.be/zTy1EmuKi8c", group: "學員案例分享" },
+      { url: "https://youtu.be/rYhOXT40M0U", group: "學員案例分享" },
+      { url: "https://youtu.be/_jfCaut1y9o", group: "學員案例分享" },
+      { url: "https://youtu.be/xqK3hqPSgEw", group: "學員案例分享" },
     ],
   },
   {
