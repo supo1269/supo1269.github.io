@@ -39,6 +39,8 @@ const SITE = {
   featuredShorts: [
     "https://www.instagram.com/reel/DWlwiffTjya/",
     "https://youtube.com/shorts/3oRB_kAN58k",
+    "https://www.instagram.com/reel/DfHcBFUktIm/",
+    "https://youtube.com/shorts/ERmEfjLnjtw",
   ],
 };
 
