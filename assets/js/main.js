@@ -109,6 +109,18 @@ function infoHTML(c) {
   return rows.length ? `<dl class="info">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "";
 }
 
+// IG：官方嵌入播放器，裁掉上方帳號列與下方按讚區，只留影片畫面
+function igCard(v) {
+  const code = igCode(v.url);
+  return `<div class="ig-card reveal">
+    <div class="ig-frame"><iframe src="https://www.instagram.com/reel/${code}/embed/" loading="lazy" scrolling="no" title="Instagram Reels" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+    <div class="card-body">${v.from ? `<span class="mono">${esc(v.from)}</span>` : ""}${v.title ? `<span class="card-title">${esc(v.title)}</span>` : ""}
+    <a class="ig-link mono" href="https://www.instagram.com/reel/${code}/" target="_blank" rel="noopener">在 Instagram 觀看 ↗</a></div>
+  </div>`;
+}
+// 短影音卡片：IG 用嵌入框，YouTube Shorts 用縮圖＋直式播放視窗
+const shortHTML = (v) => (v.ig ? igCard(v) : cardHTML(v, { vertical: true, showChannel: false }));
+
 const emptyHTML = (msg) => `<div class="empty reveal">${msg}</div>`;
 
 /* ---------- 影片彈窗 ---------- */
@@ -209,6 +221,23 @@ const pages = {
       return pool.find((v) => v.id === id) || norm(u);
     });
     $("#featured").innerHTML = featured.length ? featured.map((v) => cardHTML(v)).join("") : emptyHTML("精選作品整理中");
+
+    // 短影音精選：從 SHORT_GROUPS 找出對應影片，卡片上標合作單位
+    const fsBox = $("#featuredShorts");
+    if (fsBox) {
+      const groups = typeof SHORT_GROUPS !== "undefined" ? SHORT_GROUPS : [];
+      const key = (u) => ytId(u) || igCode(u);
+      const picks = (SITE.featuredShorts || []).map((u) => {
+        for (const g of groups)
+          for (const it of g.items || []) {
+            const v = norm(it);
+            if (key(v.url) === key(u)) return { ...v, from: g.name };
+          }
+        return norm(u);
+      });
+      if (picks.length) fsBox.innerHTML = picks.map(shortHTML).join("");
+      else fsBox.closest("section").hidden = true;
+    }
 
     // 合作頻道
     $("#channelStrip").innerHTML = CHANNELS.map(
@@ -322,16 +351,7 @@ const pages = {
   },
 
   shorts() {
-    // IG：官方嵌入播放器，裁掉上方帳號列與下方按讚區，只留影片畫面
-    const igCard = (v) => {
-      const code = igCode(v.url);
-      return `<div class="ig-card reveal">
-        <div class="ig-frame"><iframe src="https://www.instagram.com/reel/${code}/embed/" loading="lazy" scrolling="no" title="Instagram Reels" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
-        ${v.title ? `<p class="card-title">${esc(v.title)}</p>` : ""}
-        <a class="ig-link mono" href="https://www.instagram.com/reel/${code}/" target="_blank" rel="noopener">在 Instagram 觀看 ↗</a>
-      </div>`;
-    };
-    const item = (v) => (v.ig ? igCard(v) : cardHTML(v, { vertical: true, showChannel: false }));
+    const item = (v) => shortHTML(v);
     const groups = (typeof SHORT_GROUPS !== "undefined" ? SHORT_GROUPS : []).filter((g) => (g.items || []).length);
     $("#shorts").innerHTML = groups.length
       ? groups

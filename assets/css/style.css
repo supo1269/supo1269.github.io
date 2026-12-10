@@ -180,7 +180,7 @@ body::after {
 .ig-card { min-width: 0; }
 .ig-frame { position: relative; aspect-ratio: 100 / 123; overflow: hidden; border-radius: var(--radius); background: #000; }
 .ig-frame iframe { position: absolute; left: 0; top: -56px; width: 100%; height: calc(100% + 420px); border: 0; }
-.ig-card .card-title { margin-top: 12px; }
+.ig-card .card-body .ig-link { display: block; margin-top: 6px; }
 .ig-link { display: inline-block; margin-top: 10px; transition: color .2s; }
 .ig-link:hover { color: var(--accent); }
 

@@ -34,6 +34,12 @@ const SITE = {
     "https://youtu.be/MEFhI-7j4SM",
     "https://youtu.be/qh6vVx5r21w",
   ],
+
+  // 首頁「短影音精選」：貼短影音連結（要先出現在下方 SHORT_GROUPS 裡）
+  featuredShorts: [
+    "https://www.instagram.com/reel/DWlwiffTjya/",
+    "https://youtube.com/shorts/3oRB_kAN58k",
+  ],
 };
 
 // 合作頻道／單位：影音作品頁的卡片、各頻道專屬頁都從這裡產生
