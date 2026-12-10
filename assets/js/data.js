@@ -337,5 +337,31 @@ const CHANNELS = [
   },
 ];
 
-// 短影音：YouTube Shorts 貼連結即可；IG 的請寫 { url: "IG 連結", title: "標題", thumb: "縮圖路徑" }
-const SHORTS = [];
+// 短影音：依合作單位分組
+// - YouTube Shorts：貼連結即可，標題與縮圖自動抓
+// - IG Reels：貼連結即可（網址裡的 ?utm_source… 可以留著，不影響）
+// - 想在影片下方加說明：寫成 { url: "連結", title: "說明" }
+const SHORT_GROUPS = [
+  {
+    name: "隔壁早餐",
+    url: "",      // 帳號連結（可留空）
+    desc: "",
+    // info: { content: ["…"], period: "…" },
+    items: [
+      "https://www.instagram.com/reel/DWlwiffTjya/",
+      "https://www.instagram.com/reel/DfHcBFUktIm/",
+      "https://www.instagram.com/reel/DdYzydcETMl/",
+      "https://www.instagram.com/reel/DcqhH5MgQDF/",
+      "https://www.instagram.com/reel/DcivVFaiaNJ/",
+      "https://www.instagram.com/reel/DcDjW9Cpne9/",
+      "https://www.instagram.com/reel/DbsqgDDltv6/",
+      "https://www.instagram.com/reel/DaIS-qfzwfn/",
+      "https://www.instagram.com/reel/DZKkW-FJEqC/",
+      "https://www.instagram.com/reel/DYpAerhT0yE/",
+      "https://www.instagram.com/reel/DXMRiFbzdrL/",
+      "https://www.instagram.com/reel/DW6W81lTz1L/",
+      "https://www.instagram.com/reel/DWOsV6-D0eY/",
+      "https://www.instagram.com/reel/DV8HNtniT7K/",
+    ],
+  },
+];

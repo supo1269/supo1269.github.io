@@ -13,6 +13,8 @@ function ytId(url) {
   return /^[\w-]{11}$/.test(url) ? url : null;
 }
 const isIG = (url) => /instagram\.com/.test(url || "");
+// IG Reels 代碼：instagram.com/reel/XXXX
+const igCode = (url) => (String(url).match(/instagram\.com\/(?:reels?|p)\/([\w-]+)/) || [])[1];
 
 // 統一影片格式：可以是字串連結，也可以是 { url, title, type }
 function norm(v, channel) {
@@ -320,9 +322,29 @@ const pages = {
   },
 
   shorts() {
-    const vids = SHORTS.map((v) => norm(v));
-    $("#shorts").innerHTML = vids.length
-      ? `<div class="grid grid-shorts">${vids.map((v) => cardHTML(v, { vertical: true })).join("")}</div>`
+    // IG：官方嵌入播放器，裁掉上方帳號列與下方按讚區，只留影片畫面
+    const igCard = (v) => {
+      const code = igCode(v.url);
+      return `<div class="ig-card reveal">
+        <div class="ig-frame"><iframe src="https://www.instagram.com/reel/${code}/embed/" loading="lazy" scrolling="no" title="Instagram Reels" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        ${v.title ? `<p class="card-title">${esc(v.title)}</p>` : ""}
+        <a class="ig-link mono" href="https://www.instagram.com/reel/${code}/" target="_blank" rel="noopener">在 Instagram 觀看 ↗</a>
+      </div>`;
+    };
+    const item = (v) => (v.ig ? igCard(v) : cardHTML(v, { vertical: true, showChannel: false }));
+    const groups = (typeof SHORT_GROUPS !== "undefined" ? SHORT_GROUPS : []).filter((g) => (g.items || []).length);
+    $("#shorts").innerHTML = groups.length
+      ? groups
+          .map((g, i) => {
+            const vids = g.items.map((v) => norm(v));
+            return `<section class="vgroup">
+              <div class="vgroup-head reveal"><span class="mono">${String(i + 1).padStart(2, "0")}</span>
+              <div><h2>${esc(g.name)} <small>${vids.length} 支</small></h2>
+              ${g.desc ? `<p>${esc(g.desc)}</p>` : ""}${infoHTML(g)}
+              ${g.url ? `<p class="ch-links"><a class="more" href="${esc(g.url)}" target="_blank" rel="noopener">前往帳號 ↗</a></p>` : ""}</div></div>
+              <div class="grid grid-shorts">${vids.map(item).join("")}</div></section>`;
+          })
+          .join("")
       : emptyHTML("短影音作品整理中");
   },
 
