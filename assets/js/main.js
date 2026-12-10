@@ -341,7 +341,7 @@ const pages = {
               <div class="vgroup-head reveal"><span class="mono">${String(i + 1).padStart(2, "0")}</span>
               <div><h2>${esc(g.name)} <small>${vids.length} 支</small></h2>
               ${g.desc ? `<p>${esc(g.desc)}</p>` : ""}${infoHTML(g)}
-              ${g.url ? `<p class="ch-links"><a class="more" href="${esc(g.url)}" target="_blank" rel="noopener">前往帳號 ↗</a></p>` : ""}</div></div>
+              ${g.url ? `<p class="ch-links"><a class="more" href="${esc(g.url)}" target="_blank" rel="noopener">前往頻道 ↗</a></p>` : ""}</div></div>
               <div class="grid grid-shorts">${vids.map(item).join("")}</div></section>`;
           })
           .join("")

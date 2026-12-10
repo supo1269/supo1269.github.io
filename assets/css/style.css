@@ -174,7 +174,7 @@ body::after {
 
 /* 直式短影音 */
 .grid-shorts { grid-template-columns: repeat(4, 1fr); }
-.grid-shorts .thumb { aspect-ratio: 9 / 16; }
+.grid-shorts .thumb { aspect-ratio: 100 / 123; background: #000; }
 
 /* IG Reels 卡片：嵌入框裁切成只剩影片畫面 */
 .ig-card { min-width: 0; }
