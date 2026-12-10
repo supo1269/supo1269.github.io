@@ -213,6 +213,8 @@ body::after {
 .ch-pill:hover { border-color: var(--accent); background: var(--bg-2); }
 .ch-pill .avatar { width: 32px; height: 32px; font-size: .8rem; }
 
+.ch-section { scroll-margin-top: 72px; }
+.ch-chips { display: none; }
 .ch-section + .ch-section { border-top: 1px solid var(--line); }
 .ch-section .sec-head { align-items: end; }
 .ch-title { display: flex; align-items: center; gap: 18px; }
@@ -343,6 +345,23 @@ body::after {
   .photo { max-width: 420px; }
 }
 @media (max-width: 700px) {
+  /* 影音作品：頻道大卡片換成可左右滑的小標籤 */
+  .channels { display: none; }
+  .ch-chips {
+    display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad);
+    margin: 0 calc(var(--pad) * -1); padding: 4px var(--pad) 8px; scrollbar-width: none;
+  }
+  .ch-chips::-webkit-scrollbar { display: none; }
+  .ch-chip {
+    flex: none; display: flex; align-items: center; gap: 8px; scroll-snap-align: start;
+    padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--bg-2); font-size: .9rem; font-weight: 700; white-space: nowrap;
+  }
+  .ch-chip:active { border-color: var(--accent); }
+  .ch-chip .avatar { width: 28px; height: 28px; font-size: .8rem; border: 0; }
+  #filters { margin-top: 24px !important; }
+  #filters:empty { display: none; }
+  #sections > .ch-section:first-child { padding-top: 40px; }
   .menu-btn {
     display: grid; gap: 6px; place-content: center; width: 44px; height: 44px; position: relative; z-index: 60;
   }

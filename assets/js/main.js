@@ -268,6 +268,11 @@ const pages = {
       </a>`
     ).join("");
 
+    // 手機版：可左右滑的小標籤，點了跳到下方該頻道的精選
+    $("#channelChips").innerHTML = CHANNELS.filter((c) => (c.videos || []).length)
+      .map((c) => `<a class="ch-chip" href="#ch-${c.id}">${avatarHTML(c)}<span>${esc(c.name)}</span></a>`)
+      .join("");
+
     // 類型篩選（有填 type 才會出現）
     const types = [...new Set(allVideos().map((v) => v.type).filter(Boolean))];
     const filterBox = $("#filters");
@@ -277,7 +282,7 @@ const pages = {
       sections.innerHTML = CHANNELS.filter((c) => (c.videos || []).length)
         .map((c) => {
           const vids = c.videos.slice(0, 3).map((v) => norm(v, c));
-          return `<section class="ch-section sec">
+          return `<section class="ch-section sec" id="ch-${c.id}">
             <div class="sec-head reveal"><div class="ch-title">${avatarHTML(c)}<div><h2>${esc(c.name)}</h2>${infoHTML(c) || (c.desc ? `<p class="ch-desc">${esc(c.desc)}</p>` : "")}</div></div>
             <a class="more" href="channel.html?c=${c.id}">看全部 ${c.videos.length} 支 →</a></div>
             <div class="grid">${vids.map((v) => cardHTML(v, { showChannel: false })).join("")}</div>
