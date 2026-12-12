@@ -97,6 +97,7 @@ const CHANNELS = [
 
       // 商案企劃
       { url: "https://youtu.be/EhznTIFtK3U", from: "上報 UP MEDIA", group: "商案企劃" },
+      { url: "https://youtu.be/PND-87vchIA", from: "青年有事YOUTHings", group: "商案企劃" },
     ],
   },
   {
@@ -381,6 +382,7 @@ const SHORT_GROUPS = [
       { url: "https://youtube.com/shorts/ElXy13UAw0g", from: "上報遊戲" },
       { url: "https://youtube.com/shorts/ERmEfjLnjtw", from: "柏比熊" },
       { url: "https://youtube.com/shorts/DEg4cPxEGXA", from: "柏比熊" },
+      { url: "https://youtube.com/shorts/F9O9fo4cN6s", from: "青年有事YOUTHings" },
     ],
   },
   {
