@@ -186,7 +186,7 @@ body::after {
 .ig-link:hover { color: var(--accent); }
 
 /* 專屬作品頁 */
-.sp-works { display: grid; gap: clamp(64px, 9vw, 112px); padding-bottom: 100px; }
+.sp-works { display: grid; gap: clamp(64px, 9vw, 112px); padding-bottom: 80px; }
 .sp-work { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
 .sp-work.sp-vertical { grid-template-columns: 340px minmax(0, 1fr); }
 .sp-vertical .sp-media { max-width: 340px; }
@@ -197,6 +197,11 @@ body::after {
 .sp-caption .mono { color: var(--accent); }
 .sp-caption strong { font-size: 1.1rem; line-height: 1.5; }
 .sp-caption .more { justify-self: start; margin-top: 4px; }
+
+.sp-more { border-top: 1px solid var(--line); padding: 56px 0 100px; text-align: center; }
+.sp-more .mono { color: var(--accent); }
+.sp-more h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 8px 0 24px; }
+.sp-more-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- 頻道 ---------- */
 .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
