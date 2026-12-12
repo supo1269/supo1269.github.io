@@ -40,7 +40,7 @@ const SITE = {
     "https://www.instagram.com/reel/DWlwiffTjya/",
     "https://youtube.com/shorts/3oRB_kAN58k",
     "https://www.instagram.com/reel/DfHcBFUktIm/",
-    "https://youtube.com/shorts/ERmEfjLnjtw",
+    "https://youtube.com/shorts/nZezhUZRqAs",
   ],
 };
 
@@ -106,7 +106,11 @@ const CHANNELS = [
       { url: "https://youtu.be/qQu-OkaQgoQ", from: "上報 UP MEDIA", date: "2025-11-13", group: "時事訪談" },
       { url: "https://youtu.be/zSqdG--oZrY", from: "ROG Taiwan", date: "2025-12-25", group: "商案企劃" },
 
+      { url: "https://youtu.be/1GR6xXUG1jQ", from: "上報 UP MEDIA", date: "2026-03-05", group: "時事訪談" },
+
       // 參與製作
+      { url: "https://youtu.be/rvlJhfQp59E", from: "上報 UP MEDIA", date: "2026-03-27", group: "參與製作" },
+      { url: "https://youtu.be/3CCGwGKOTOE", from: "上報 UP MEDIA", date: "2025-12-29", group: "參與製作" },
       { url: "https://youtu.be/3zjNPOLAQVM", from: "上報 UP MEDIA", date: "2025-02-18", group: "參與製作" },
       { url: "https://youtu.be/ai43vB831EE", from: "青年有事YOUTHings", date: "2024-10-23", group: "參與製作" },
       { url: "https://youtu.be/6XQnQIp8J9s", from: "上報遊戲", date: "2025-08-16", group: "參與製作" },
@@ -397,13 +401,16 @@ const SHORT_GROUPS = [
     items: [
       { url: "https://youtube.com/shorts/3oRB_kAN58k", from: "上報遊戲" },
       { url: "https://youtube.com/shorts/ElXy13UAw0g", from: "上報遊戲" },
-      { url: "https://youtube.com/shorts/ERmEfjLnjtw", from: "柏比熊" },
       { url: "https://youtube.com/shorts/DEg4cPxEGXA", from: "柏比熊" },
       { url: "https://youtube.com/shorts/F9O9fo4cN6s", from: "青年有事YOUTHings" },
+      { url: "https://youtube.com/shorts/1w2f6bLvnR0", from: "高雄市政府青年局" },
+      { url: "https://youtube.com/shorts/nZezhUZRqAs", from: "高雄市政府青年局" },
+      { url: "https://youtube.com/shorts/vQ0HSO1qPdU", from: "ROG Taiwan" },
       // 參與製作（卡片下方會標註 note）
       { url: "https://youtube.com/shorts/25y5ogx6nvo", from: "上報遊戲", note: "參與製作" },
       { url: "https://youtube.com/shorts/gBOWybT8MRA", from: "上報遊戲", note: "參與製作" },
       { url: "https://youtube.com/shorts/gLKMmd911Yc", from: "上報遊戲", note: "參與製作" },
+      { url: "https://youtube.com/shorts/aT6UsESPK3c", from: "高雄市政府青年局", note: "參與製作" },
     ],
   },
   {
