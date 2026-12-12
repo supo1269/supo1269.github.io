@@ -384,7 +384,7 @@ const pages = {
   special() {
     if (typeof SPECIAL === "undefined") return;
     if (SPECIAL.title) $("#spTitle").textContent = SPECIAL.title;
-    if (SPECIAL.intro) $("#spIntro").textContent = SPECIAL.intro;
+    if (SPECIAL.intro) { $("#spIntro").textContent = SPECIAL.intro; $("#spIntro").hidden = false; }
     $("#spWorks").innerHTML = SPECIAL.works
       .map((w, i) => {
         const v = norm(w);

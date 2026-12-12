@@ -421,7 +421,7 @@ const SHORT_GROUPS = [
 // info 每一段可用：items（條列）、text（段落）、stats（數據卡：[名稱, 數字, 單位]）、note（小字補充）
 const SPECIAL = {
   title: "精選作品",
-  intro: "為貴公司挑選的三支作品，附上我在每支作品中負責的工作、創作想法與成效。",
+  intro: "", // 標題下方的說明文字（留空就不顯示）
   works: [
     {
       url: "https://www.instagram.com/reel/DcDjW9Cpne9/",
