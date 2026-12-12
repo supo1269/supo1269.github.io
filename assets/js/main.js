@@ -335,7 +335,8 @@ const pages = {
     const groupsHTML = () => {
       const names = c.groups.map((g) => g.name);
       const rest = vids.filter((v) => !names.includes(v.group));
-      const parts = c.groups.map((g) => ({ ...g, list: vids.filter((v) => v.group === g.name) }));
+      const byDate = (list) => (c.sortByDate ? [...list].sort((x, y) => (y.date || "").localeCompare(x.date || "")) : list);
+      const parts = c.groups.map((g) => ({ ...g, list: byDate(vids.filter((v) => v.group === g.name)) }));
       if (rest.length) parts.push({ name: "其他", list: rest });
       const used = parts.filter((g) => g.list.length);
       const nav = `<nav class="group-nav reveal">${used
