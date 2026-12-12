@@ -414,3 +414,43 @@ const SHORT_GROUPS = [
     ],
   },
 ];
+
+// 專屬作品集頁（selected.html）：首頁沒有連結，只有拿到網址的人看得到
+// info 每一段可用：items（條列）、text（段落）、stats（數據卡：[名稱, 數字, 單位]）、note（小字補充）
+const SPECIAL = {
+  title: "精選作品",
+  intro: "為貴公司挑選的三支作品，附上我在每支作品中負責的工作、創作想法與成效。",
+  works: [
+    {
+      url: "https://www.youtube.com/watch?v=qh6vVx5r21w",
+      title: "《桃園天際線》｜桃園新創，躍上國際",
+      tag: "形象影片 / 上報 UP MEDIA",
+      info: [
+        { title: "負責的工作項目", items: ["（待補）"] },
+        { title: "製作目的及創作想法", text: "（待補）" },
+        { title: "成效", text: "（待補）" },
+      ],
+    },
+    {
+      url: "https://www.youtube.com/watch?v=3oRB_kAN58k",
+      title: "【誰是最後通關者】歡迎加入六都魷魚的試煉｜六都有戲 EP3 feat.月希、阿森",
+      tag: "短影音 / 上報遊戲",
+      vertical: true, // 直式影片
+      info: [
+        { title: "負責的工作項目", items: ["（待補）"] },
+        { title: "製作目的及創作想法", text: "（待補）" },
+        { title: "成效", text: "（待補）" },
+      ],
+    },
+    {
+      url: "https://www.instagram.com/reel/DfHcBFUktIm/",
+      title: "POV 霸氣拒絕 400 份外送訂單？！",
+      tag: "短影音 / 隔壁早餐",
+      info: [
+        { title: "負責的工作項目", items: ["（待補）"] },
+        { title: "製作目的及創作想法", text: "（待補）" },
+        { title: "成效", text: "（待補）" },
+      ],
+    },
+  ],
+};

@@ -147,6 +147,7 @@ body::after {
 .ri-stats strong small { font-family: var(--sans); font-size: .8rem; font-weight: 700; color: var(--muted); margin-left: 4px; }
 .ri-stats > div:first-child strong { color: var(--accent); }
 .ri-stats span { font-size: .82rem; color: var(--muted); }
+.ri-text { line-height: 1.8; }
 .ri-note { margin-top: 10px; font-size: .85rem; color: var(--muted); }
 
 /* ---------- 影片卡片 ---------- */
@@ -183,6 +184,19 @@ body::after {
 .ig-card .card-body .ig-link { display: block; margin-top: 6px; }
 .ig-link { display: inline-block; margin-top: 10px; transition: color .2s; }
 .ig-link:hover { color: var(--accent); }
+
+/* 專屬作品頁 */
+.sp-works { display: grid; gap: clamp(64px, 9vw, 112px); padding-bottom: 100px; }
+.sp-work { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+.sp-work.sp-vertical { grid-template-columns: 340px minmax(0, 1fr); }
+.sp-vertical .sp-media { max-width: 340px; }
+.sp-vbox { position: relative; aspect-ratio: 100 / 123; border-radius: var(--radius); overflow: hidden; background: #000; }
+.sp-vbox .player { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background-size: cover; background-position: center; }
+.sp-caption { display: grid; gap: 6px; margin-top: 14px; padding-inline: 14px; }
+.sp-vertical .sp-caption { padding-inline: 0; }
+.sp-caption .mono { color: var(--accent); }
+.sp-caption strong { font-size: 1.1rem; line-height: 1.5; }
+.sp-caption .more { justify-self: start; margin-top: 4px; }
 
 /* ---------- 頻道 ---------- */
 .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -338,6 +352,8 @@ body::after {
 
 /* ---------- 響應式 ---------- */
 @media (max-width: 980px) {
+  .sp-work, .sp-work.sp-vertical { grid-template-columns: 1fr; gap: 20px; }
+  .sp-vertical .sp-media { margin-inline: auto; width: 100%; }
   .reel-layout { grid-template-columns: 1fr; gap: 8px; }
   .grid, .channels { grid-template-columns: repeat(2, 1fr); }
   .grid-shorts { grid-template-columns: repeat(3, 1fr); }

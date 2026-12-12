@@ -121,6 +121,22 @@ function igCard(v) {
 // 短影音卡片：IG 用嵌入框，YouTube Shorts 用縮圖＋直式播放視窗
 const shortHTML = (v) => (v.ig ? igCard(v) : cardHTML(v, { vertical: true, showChannel: false }));
 
+// 資訊欄（首頁代表作、專屬作品頁共用）
+function infoPanelHTML(info) {
+  return (info || [])
+    .map(
+      (sec) => `<section class="ri-sec">
+        <h3 class="mono">${esc(sec.title)}</h3>
+        ${sec.items ? `<ul class="ri-list">${sec.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+        ${sec.text ? `<p class="ri-text">${esc(sec.text)}</p>` : ""}
+        ${sec.rows ? `<dl class="ri-rows">${sec.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+        ${sec.stats ? `<div class="ri-stats">${sec.stats.map(([k, n, u]) => `<div><strong>${esc(n)}<small>${esc(u || "")}</small></strong><span>${esc(k)}</span></div>`).join("")}</div>` : ""}
+        ${sec.note ? `<p class="ri-note">${esc(sec.note)}</p>` : ""}
+      </section>`
+    )
+    .join("");
+}
+
 const emptyHTML = (msg) => `<div class="empty reveal">${msg}</div>`;
 
 /* ---------- 影片彈窗 ---------- */
@@ -199,17 +215,7 @@ const pages = {
     if (info.length) {
       const box = $("#reelInfo");
       box.hidden = false;
-      box.innerHTML = info
-        .map(
-          (sec) => `<section class="ri-sec">
-            <h3 class="mono">${esc(sec.title)}</h3>
-            ${sec.items ? `<ul class="ri-list">${sec.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-            ${sec.rows ? `<dl class="ri-rows">${sec.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
-            ${sec.stats ? `<div class="ri-stats">${sec.stats.map(([k, n, u]) => `<div><strong>${esc(n)}<small>${esc(u || "")}</small></strong><span>${esc(k)}</span></div>`).join("")}</div>` : ""}
-            ${sec.note ? `<p class="ri-note">${esc(sec.note)}</p>` : ""}
-          </section>`
-        )
-        .join("");
+      box.innerHTML = infoPanelHTML(info);
     }
     const rc = channelById(reel.channel);
     $("#reelChannel").textContent = rc ? rc.name : "";
@@ -374,6 +380,39 @@ const pages = {
   },
 
   about() {},
+
+  special() {
+    if (typeof SPECIAL === "undefined") return;
+    if (SPECIAL.title) $("#spTitle").textContent = SPECIAL.title;
+    if (SPECIAL.intro) $("#spIntro").textContent = SPECIAL.intro;
+    $("#spWorks").innerHTML = SPECIAL.works
+      .map((w, i) => {
+        const v = norm(w);
+        const code = v.ig ? igCode(v.url) : "";
+        const vertical = v.ig || w.vertical;
+        const media = v.ig
+          ? `<div class="ig-frame"><iframe src="https://www.instagram.com/reel/${code}/embed/" loading="lazy" scrolling="no" title="Instagram Reels" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`
+          : w.vertical
+          ? `<div class="sp-vbox"><button class="player sp-player" data-id="${v.id}" aria-label="播放影片" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)"><span class="play"></span></button></div>`
+          : `<div class="reel"><span class="c3"></span><span class="c4"></span>
+              <button class="player sp-player" data-id="${v.id}" aria-label="播放影片" style="background-image:url(https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg),url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)"><span class="play"></span></button></div>`;
+        const link = v.ig ? `https://www.instagram.com/reel/${code}/` : `https://www.youtube.com/watch?v=${v.id}`;
+        return `<article class="sp-work${vertical ? " sp-vertical" : ""} reveal">
+          <div class="sp-media">${media}
+            <div class="sp-caption"><span class="mono">${String(i + 1).padStart(2, "0")} / ${esc(w.tag || "")}</span>
+            <strong>${esc(w.title || "")}</strong>
+            <a class="more" href="${link}" target="_blank" rel="noopener">在 ${v.ig ? "Instagram" : "YouTube"} 觀看 ↗</a></div>
+          </div>
+          <aside class="reel-info">${infoPanelHTML(w.info)}</aside>
+        </article>`;
+      })
+      .join("");
+    document.querySelectorAll(".sp-player").forEach((b) =>
+      b.addEventListener("click", () => {
+        b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="影片"></iframe>`;
+      }, { once: true })
+    );
+  },
 };
 
 /* ---------- 啟動 ---------- */
