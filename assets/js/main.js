@@ -94,7 +94,7 @@ function cardHTML(v, { vertical = false, showChannel = true } = {}) {
     : `href="https://www.youtube.com/watch?v=${v.id}" data-video="${v.id}" data-title="${esc(v.title || "")}"${vertical ? " data-vertical" : ""}`;
   return `<a class="card reveal" ${attrs}>
     <div class="thumb">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : ""}</div>
-    <div class="card-body">${label ? `<span class="mono">${esc(label)}</span>` : ""}${title}</div>
+    <div class="card-body">${label ? `<span class="mono">${esc(label)}</span>` : ""}${title}${v.note ? `<span class="card-note">${esc(v.note)}</span>` : ""}</div>
   </a>`;
 }
 

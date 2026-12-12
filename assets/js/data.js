@@ -104,7 +104,6 @@ const CHANNELS = [
       // 新增（2026.12）
       { url: "https://youtu.be/gZPx7wae81A", from: "上報 UP MEDIA", date: "2025-12-15", group: "時事訪談" },
       { url: "https://youtu.be/qQu-OkaQgoQ", from: "上報 UP MEDIA", date: "2025-11-13", group: "時事訪談" },
-      { url: "https://youtu.be/9WC2jUkH56s", from: "上報 UP MEDIA", date: "2025-12-15", group: "商案企劃" },
       { url: "https://youtu.be/zSqdG--oZrY", from: "ROG Taiwan", date: "2025-12-25", group: "商案企劃" },
 
       // 參與製作
@@ -401,6 +400,10 @@ const SHORT_GROUPS = [
       { url: "https://youtube.com/shorts/ERmEfjLnjtw", from: "柏比熊" },
       { url: "https://youtube.com/shorts/DEg4cPxEGXA", from: "柏比熊" },
       { url: "https://youtube.com/shorts/F9O9fo4cN6s", from: "青年有事YOUTHings" },
+      // 參與製作（卡片下方會標註 note）
+      { url: "https://youtube.com/shorts/25y5ogx6nvo", from: "上報遊戲", note: "參與製作" },
+      { url: "https://youtube.com/shorts/gBOWybT8MRA", from: "上報遊戲", note: "參與製作" },
+      { url: "https://youtube.com/shorts/gLKMmd911Yc", from: "上報遊戲", note: "參與製作" },
     ],
   },
   {

@@ -177,6 +177,8 @@ body::after {
 .grid-shorts { grid-template-columns: repeat(4, 1fr); }
 .grid-shorts .thumb { aspect-ratio: 100 / 123; background: #000; }
 
+.card-note { justify-self: start; align-self: start; display: inline-block; margin-top: 8px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: .78rem; color: var(--muted); }
+
 /* IG Reels 卡片：嵌入框裁切成只剩影片畫面 */
 .ig-card { min-width: 0; }
 .ig-frame { position: relative; aspect-ratio: 100 / 123; overflow: hidden; border-radius: var(--radius); background: #000; }
